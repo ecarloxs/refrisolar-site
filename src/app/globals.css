@@ -1,0 +1,403 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   REFRISOLAR — SISTEMA DE DESIGN
+   Paleta derivada do logotipo oficial:
+     azul institucional ≈ #164B85 · turquesa ≈ #0799B5
+     ciano ≈ #20B8C3 · branco gelo ≈ #F5F7F9
+   ========================================================================== */
+
+@theme {
+  /* Cores da marca (valores aproximados informados pelo cliente) */
+  --color-brand-navy: #164b85;
+  --color-brand-turquoise: #0799b5;
+  --color-brand-cyan: #20b8c3;
+  --color-brand-ice: #f5f7f9;
+
+  /* Azul institucional e variações profundas */
+  --color-navy-950: #061a33;
+  --color-navy-900: #0a2a50;
+  --color-navy-800: #0f3a6b;
+  --color-navy-700: #164b85;
+  --color-navy-600: #245f9f;
+
+  /* Turquesa: 700 é o tom seguro para texto pequeno sobre fundo claro */
+  --color-aqua-700: #05697d;
+  --color-aqua-600: #0799b5;
+
+  /* Ciano e variações claras */
+  --color-frost-500: #20b8c3;
+  --color-frost-300: #7fd8de;
+  --color-frost-100: #d9f3f5;
+
+  /* Branco gelo e neutros frios */
+  --color-ice-50: #fbfcfd;
+  --color-ice-100: #f5f7f9;
+  --color-ice-200: #e8edf2;
+  --color-ice-300: #d6dee7;
+
+  /* Texto */
+  --color-ink: #061a33;
+  --color-body: #1e3450;
+  --color-muted: #4a5f78;
+  --color-muted-dark: #9db3cb;
+
+  --shadow-card: 0 1px 0 rgb(6 26 51 / 0.04), 0 14px 32px -18px rgb(6 26 51 / 0.2);
+  --shadow-lift: 0 1px 0 rgb(6 26 51 / 0.04), 0 28px 48px -22px rgb(6 26 51 / 0.34);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, "Times New Roman",
+    serif;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
+  /* Altura da barra superior: define o cabeçalho e o deslocamento das âncoras. */
+  :root {
+    --header-h: 4rem;
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --header-h: 4.5rem;
+    }
+  }
+  /* Logotipo vertical (símbolo acima do nome) pede uma barra mais alta. */
+  :root[data-logo="stacked"] {
+    --header-h: 5rem;
+  }
+  @media (min-width: 64rem) {
+    :root[data-logo="stacked"] {
+      --header-h: 6rem;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 0.25rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ice-100);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* "clip" evita rolagem horizontal sem quebrar elementos sticky */
+    overflow-x: clip;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-aqua-700);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  [data-tone="dark"] :focus-visible,
+  [data-tone="brand"] :focus-visible {
+    outline-color: var(--color-frost-300);
+  }
+
+  ::selection {
+    background: var(--color-frost-500);
+    color: var(--color-navy-950);
+  }
+
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Rolagem travada enquanto a galeria ampliada está aberta */
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+/* ==========================================================================
+   TIPOGRAFIA
+   ========================================================================== */
+
+@utility display-1 {
+  font-size: clamp(2.3rem, 1.5rem + 3.9vw, 4.9rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  font-stretch: 108%;
+  text-wrap: balance;
+}
+
+@utility display-2 {
+  font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.4rem);
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-stretch: 106%;
+  text-wrap: balance;
+}
+
+@utility display-3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+  font-stretch: 104%;
+}
+
+@utility lead {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Rótulo técnico, em caixa alta e largura expandida (estilo placa de equipamento) */
+@utility eyebrow {
+  font-size: var(--eyebrow-size, 0.75rem);
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 650;
+  font-stretch: 125%;
+}
+
+/* Destaque dos títulos: serifa itálica, com cor própria por tipo de seção */
+@layer components {
+  .accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-stretch: 100%;
+    letter-spacing: -0.012em;
+    font-size: 1.12em;
+    line-height: 0.9;
+    color: var(--accent-color, var(--color-aqua-700));
+  }
+
+  [data-tone="dark"],
+  [data-tone="brand"] {
+    --accent-color: var(--color-frost-300);
+  }
+}
+
+/* ==========================================================================
+   PADRÕES VISUAIS (desenho técnico)
+   ========================================================================== */
+
+@layer components {
+  /* Hachura diagonal: usada nos espaços reservados para fotos */
+  .bg-hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(22 75 133 / 0.08) 0 1px,
+      transparent 1px 12px
+    );
+  }
+
+  /* Grade fina de prancheta */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgb(22 75 133 / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(22 75 133 / 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .mask-fade-radial {
+    -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 72%);
+  }
+
+  .mask-fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  }
+
+  /* Marcas de corte nos cantos dos quadros de foto */
+  .crop-marks::before,
+  .crop-marks::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    border-color: rgb(22 75 133 / 0.45);
+    border-style: solid;
+  }
+  .crop-marks::before {
+    top: 14px;
+    left: 14px;
+    border-width: 1.5px 0 0 1.5px;
+  }
+  .crop-marks::after {
+    right: 14px;
+    bottom: 14px;
+    border-width: 0 1.5px 1.5px 0;
+  }
+}
+
+/* ==========================================================================
+   MOVIMENTO (discreto; desativado com prefers-reduced-motion)
+   ========================================================================== */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -220;
+  }
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada do hero (por tempo) */
+  .hero-in {
+    animation: rise 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(var(--d, 0) * 90ms);
+  }
+
+  .airflow {
+    stroke-dasharray: 8 14;
+    animation: flow 9s linear infinite;
+  }
+
+  .ping-soft {
+    animation: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .drift {
+    animation: drift 6s ease-in-out infinite;
+  }
+
+  .pop-in {
+    animation: pop-in 0.45s var(--ease-out-expo) both;
+  }
+
+  /*
+   * Revelação durante a rolagem. Melhoria progressiva: navegadores sem
+   * suporte a `animation-timeline` exibem o conteúdo normalmente, sem script.
+   */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(4% + var(--i, 0) * 3%) entry
+        calc(42% + var(--i, 0) * 3%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   GALERIA AMPLIADA (<dialog>)
+   ========================================================================== */
+
+dialog.lightbox {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  color: #fff;
+}
+
+dialog.lightbox::backdrop {
+  background: rgb(6 26 51 / 0.94);
+  backdrop-filter: blur(6px);
+}
+
+dialog.lightbox[open] {
+  animation: fade-in 0.25s ease-out both;
+}
